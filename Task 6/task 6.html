@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Profile Cards</title>
+
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 280px;
+            height: 430px;
+            background-color: white;
+            padding: 20px;
+            border: 2px solid lightblue;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+
+        .card button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        .card button:hover {
+            background-color: darkblue;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 5px 15px lightblue;
+        }
+
+        #profileMessage {
+            text-align: center;
+            color: darkblue;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Profile Cards</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="myphoto1.png" alt="Amaldev's profile photo">
+
+            <h2>Amaldev K J</h2>
+
+            <p>I am an EEE student interested in learning new technologies.</p>
+
+            <h3>My Skills</h3>
+
+            <p>Problem Solving, HTML, CSS</p>
+
+            <button onclick="showProfile('Amaldev K J')">View Profile</button>
+        </div>
+
+        <div class="card">
+            <img src="myphoto2.png" alt="Adwaith's profile photo">
+
+            <h2>Adwaith</h2>
+
+            <p>I am a student interested in technology.</p>
+
+            <h3>My Skills</h3>
+
+            <p>Communication, Teamwork</p>
+
+            <button onclick="showProfile('Adwaith')">View Profile</button>
+        </div>
+
+        <div class="card">
+            <img src="myphoto3.png" alt="Rahul's profile photo">
+
+            <h2>Rahul</h2>
+
+            <p>I enjoy learning new skills and technologies.</p>
+
+            <h3>My Skills</h3>
+
+            <p>Creativity, Problem Solving</p>
+
+            <button onclick="showProfile('Rahul')">View Profile</button>
+        </div>
+
+    </div>
+
+    <p id="profileMessage"></p>
+
+    <script>
+        function showProfile(name) {
+            document.getElementById("profileMessage").innerHTML =
+                "You selected " + name + "'s profile!";
+        }
+    </script>
+
+</body>
+</html>
