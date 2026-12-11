@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz App</title>
+
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            background-color: white;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px lightgray;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .question {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+        }
+
+        .question h3 {
+            color: darkblue;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            background-color: #dceeff;
+            border-radius: 5px;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #result {
+            text-align: center;
+            color: darkblue;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #message {
+            text-align: center;
+            color: red;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Quiz App</h1>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <h3>1. Which language is used to style a webpage?</h3>
+
+                <label>
+                    <input type="radio" name="q1" value="HTML">
+                    HTML
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="CSS">
+                    CSS
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="Python">
+                    Python
+                </label>
+            </div>
+
+            <div class="question">
+                <h3>2. Which language is used to create the structure of a webpage?</h3>
+
+                <label>
+                    <input type="radio" name="q2" value="CSS">
+                    CSS
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="JavaScript">
+                    JavaScript
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="HTML">
+                    HTML
+                </label>
+            </div>
+
+            <div class="question">
+                <h3>3. Which language makes a webpage interactive?</h3>
+
+                <label>
+                    <input type="radio" name="q3" value="JavaScript">
+                    JavaScript
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="CSS">
+                    CSS
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="HTML">
+                    HTML
+                </label>
+            </div>
+
+            <div class="question">
+                <h3>4. Which HTML tag is used to create a heading?</h3>
+
+                <label>
+                    <input type="radio" name="q4" value="p">
+                    &lt;p&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="h1">
+                    &lt;h1&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="div">
+                    &lt;div&gt;
+                </label>
+            </div>
+
+            <div class="question">
+                <h3>5. Which CSS property changes the background colour?</h3>
+
+                <label>
+                    <input type="radio" name="q5" value="font-size">
+                    font-size
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="color">
+                    color
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="background-color">
+                    background-color
+                </label>
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit">Submit Quiz</button>
+
+                <button type="button" id="restartButton">
+                    Restart Quiz
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let quizForm = document.getElementById("quizForm");
+        let message = document.getElementById("message");
+        let result = document.getElementById("result");
+        let restartButton = document.getElementById("restartButton");
+
+        let answers = ["CSS", "HTML", "JavaScript", "h1", "background-color"];
+
+        quizForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let score = 0;
+            let answered = 0;
+
+            for (let i = 1; i <= 5; i++) {
+
+                let selected = document.querySelector(
+                    'input[name="q' + i + '"]:checked'
+                );
+
+                if (selected !== null) {
+                    answered++;
+
+                    if (selected.value === answers[i - 1]) {
+                        score++;
+                    }
+                }
+            }
+
+            if (answered < 5) {
+                message.innerText = "Please answer all the questions!";
+                result.innerText = "";
+                return;
+            }
+
+            message.innerText = "";
+
+            result.innerHTML = "Your Score: " + score + "/5";
+
+            if (score >= 4) {
+                result.innerHTML += "<br>Excellent! Great job!";
+            } else {
+                result.innerHTML += "<br>Good try! Keep practising!";
+            }
+
+        });
+
+        restartButton.addEventListener("click", function() {
+
+            quizForm.reset();
+
+            message.innerText = "";
+            result.innerText = "";
+
+        });
+
+    </script>
+
+</body>
+</html>
