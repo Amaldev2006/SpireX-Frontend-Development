@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Counter App</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        #count {
+            color: blue;
+            font-weight: bold;
+            font-size: 50px;
+            margin: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: blue;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            button {
+                display: block;
+                width: 100%;
+                max-width: 220px;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Counter App</h1>
+
+    <p id="count">0</p>
+
+    <button onclick="increase()">Increase</button>
+    <button onclick="decrease()">Decrease</button>
+    <button onclick="reset()">Reset</button>
+    <button onclick="increaseByFive()">Increase by 5</button>
+
+    <script>
+        let count = 0;
+        let display = document.getElementById("count");
+
+        function increase() {
+            count = count + 1;
+            display.innerText = count;
+            changeNumberColor();
+        }
+
+        function decrease() {
+            if (count > 0) {
+                count = count - 1;
+            }
+
+            display.innerText = count;
+            changeNumberColor();
+        }
+
+        function reset() {
+            count = 0;
+            display.innerText = count;
+            changeNumberColor();
+        }
+
+        function increaseByFive() {
+            count = count + 5;
+            display.innerText = count;
+            changeNumberColor();
+        }
+
+        function changeNumberColor() {
+            if (count > 0) {
+                display.style.color = "green";
+            }
+            else if (count < 0) {
+                display.style.color = "red";
+            }
+            else {
+                display.style.color = "blue";
+            }
+        }
+    </script>
+
+</body>
+</html>
