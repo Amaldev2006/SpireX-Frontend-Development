@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .game {
+            background-color: white;
+            width: 350px;
+            max-width: 90%;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            border: 1px solid gray;
+            border-radius: 6px;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #message {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        #playAgain {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .game {
+                margin: 30px auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>Guess the Number!</h1>
+
+        <p>Guess a number between 1 and 20.</p>
+
+        <input type="number" id="guess" placeholder="Enter your guess" min="1" max="20">
+
+        <br>
+
+        <button onclick="checkGuess()">Check Guess</button>
+
+        <p id="message">Good luck!</p>
+
+        <p id="attempts">Attempts remaining: 5</p>
+
+        <p id="score">Score: 0</p>
+
+        <button onclick="playAgain()" id="playAgain">Play Again</button>
+
+    </div>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 20) + 1;
+
+        let attempts = 5;
+        let score = 0;
+
+        let guessInput = document.getElementById("guess");
+        let message = document.getElementById("message");
+        let attemptsText = document.getElementById("attempts");
+        let scoreText = document.getElementById("score");
+        let playAgainButton = document.getElementById("playAgain");
+
+        function checkGuess() {
+            let guess = Number(guessInput.value);
+
+            if (guessInput.value === "" || guess < 1 || guess > 20) {
+                message.innerText = "Please enter a number between 1 and 20.";
+                message.style.color = "red";
+                return;
+            }
+
+            if (attempts <= 0) {
+                return;
+            }
+
+            attempts--;
+
+            if (guess === secretNumber) {
+                message.innerText = "Correct! You Won! 🎉";
+                message.style.color = "green";
+
+                score = score + 10;
+                scoreText.innerText = "Score: " + score;
+
+                playAgainButton.style.display = "inline-block";
+                guessInput.disabled = true;
+
+            } else if (guess > secretNumber) {
+                message.innerText = "Too High! Try Again.";
+                message.style.color = "red";
+
+            } else {
+                message.innerText = "Too Low! Try Again.";
+                message.style.color = "orange";
+            }
+
+            attemptsText.innerText = "Attempts remaining: " + attempts;
+
+            if (attempts === 0 && guess !== secretNumber) {
+                message.innerText = "Game Over! The number was " + secretNumber;
+                playAgainButton.style.display = "inline-block";
+                guessInput.disabled = true;
+            }
+        }
+
+        function playAgain() {
+            secretNumber = Math.floor(Math.random() * 20) + 1;
+
+            attempts = 5;
+
+            guessInput.value = "";
+            guessInput.disabled = false;
+
+            message.innerText = "Good luck!";
+            message.style.color = "black";
+
+            attemptsText.innerText = "Attempts remaining: 5";
+
+            playAgainButton.style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
